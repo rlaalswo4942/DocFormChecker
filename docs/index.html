@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>기록지 보정 받기</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f7; color: #1d1d1f; font-family: "Malgun Gothic", "맑은 고딕", -apple-system, sans-serif; line-height: 1.6; word-break: keep-all; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; }
+  .lead { font-size: 1.1rem; margin: 0 0 24px; }
+  .warn { background: #fff4d6; border: 1px solid #e8c766; border-radius: 12px; padding: 14px 16px; font-size: 1.05rem; margin: 0 0 20px; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps > li { background: #fff; border-radius: 16px; padding: 20px 20px 18px 72px; margin: 0 0 14px; position: relative; counter-increment: s; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 20px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: #1d1d1f; color: #fff; font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; }
+  h2 { font-size: 1.3rem; margin: 2px 0 8px; }
+  p { margin: 0 0 8px; font-size: 1.05rem; }
+  .btns { display: grid; gap: 10px; margin: 12px 0 10px; }
+  a.dl { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 12px; background: #0a58ca; color: #fff; text-decoration: none; font-size: 1.2rem; font-weight: 700; }
+  a.dl:hover, a.dl:focus-visible { background: #084298; outline: 3px solid #9ec5fe; outline-offset: 2px; }
+  a.dl .size { font-weight: 400; font-size: .95rem; opacity: .9; }
+  a.dl.done { background: #e7f1e9; color: #1e5f2c; }
+  a.dl.done .size::after { content: " · 눌렀습니다"; }
+  .dim { color: #5f6368; font-size: .95rem; }
+  .k { display: inline-block; border: 1px solid #c4c7cc; border-radius: 6px; padding: 0 7px; background: #fafafa; font-weight: 700; white-space: nowrap; }
+  .more { margin-top: 22px; font-size: 1rem; }
+  .more a, .intro a { color: #0a58ca; }
+  .intro { font-size: 1.1rem; background: #fff; border-radius: 12px; padding: 14px 16px; margin: 6px 0 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2.sec { font-size: 1.45rem; margin: 36px 0 12px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px 20px 10px; margin: 0 0 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card h3 { font-size: 1.15rem; margin: 0 0 6px; }
+  .card ul { margin: 0 0 8px; padding-left: 1.2em; }
+  .card li { font-size: 1.05rem; margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>기록지 보정 받기</h1>
+  <p class="intro"><b>기록지 보정</b>은 한글로 쓴 발달재활 서비스 기록지·일정표를 감사 기준에 맞게 고쳐 주는 Windows 프로그램입니다. 문서는 컴퓨터 밖으로 나가지 않습니다. <a href="#about">자세히 보기</a></p>
+  <p class="lead">설치할 <b>컴퓨터(노트북)</b>에서 이 화면을 열고, 아래 1·2·3을 차례로 하세요. 가입이나 로그인은 없습니다.</p>
+  <p class="warn" id="phone" hidden>지금 휴대폰으로 보고 있습니다. 이 주소는 <b>설치할 컴퓨터</b>에서 여세요. 컴퓨터의 카카오톡에서 받은 주소를 누르면 됩니다.</p>
+
+  <ol class="steps">
+    <li>
+      <h2>파일 셋을 받습니다</h2>
+      <p>단추를 하나씩 누르세요. 셋 다 ‘다운로드’ 폴더에 저장됩니다. 모두 합쳐 약 3.7GB라 몇 분에서 몇십 분 걸립니다.</p>
+      <div class="btns">
+        <a class="dl" href="https://github.com/rlaalswo4942/DocFormChecker/releases/latest/download/DocFormChecker-1.zip">1번 받기 <span class="size">약 1.2GB</span></a>
+        <a class="dl" href="https://github.com/rlaalswo4942/DocFormChecker/releases/latest/download/DocFormChecker-2.zip">2번 받기 <span class="size">약 1.5GB</span></a>
+        <a class="dl" href="https://github.com/rlaalswo4942/DocFormChecker/releases/latest/download/DocFormChecker-3.zip">3번 받기 <span class="size">약 1.0GB</span></a>
+      </div>
+      <p class="dim">C 드라이브에 빈 공간이 12GB 이상 있어야 합니다. 받는 중에는 인터넷 창을 닫지 마세요.</p>
+    </li>
+    <li>
+      <h2>1번 파일만 압축을 풉니다</h2>
+      <p>셋 다 받아지면 ‘다운로드’ 폴더를 엽니다(<span class="k">Windows</span> + <span class="k">E</span> → 왼쪽의 ‘다운로드’).</p>
+      <p><b>DocFormChecker-1</b>을 마우스 <b>오른쪽</b> 단추로 누르고 <span class="k">모두 압축 풀기</span> → <span class="k">압축 풀기</span>를 누릅니다.</p>
+      <p class="dim">2번·3번은 풀지 않아도 됩니다. 설치가 같은 폴더에서 찾아 씁니다.</p>
+    </li>
+    <li>
+      <h2>‘설치하기’를 두 번 누릅니다</h2>
+      <p>풀린 폴더에서 <b>기록지 보정 설치 파일</b> 폴더를 열고 <b>설치하기</b>를 두 번 누릅니다.</p>
+      <p>파란 경고 창이 뜨면 <span class="k">추가 정보</span> → <span class="k">실행</span>, ‘보안 경고’ 창이 뜨면 <span class="k">실행</span>을 누릅니다. 나머지는 설치가 알아서 하고, 끝나면 프로그램이 켜집니다.</p>
+    </li>
+  </ol>
+
+  <p class="more">그림이 있는 자세한 안내: <a href="install-guide.pdf">설치 안내(PDF)</a> · <a href="user-guide.pdf">사용 설명서(PDF)</a> — 1번 파일 안의 ‘설명서’ 폴더에도 들어 있습니다.</p>
+
+  <section id="about">
+    <h2 class="sec">어떤 프로그램인가요</h2>
+    <div class="card">
+      <h3>이렇게 씁니다</h3>
+      <p>고칠 한글 파일(.hwp, .hwpx)을 프로그램 창에 끌어다 놓으면 그 자리의 파일이 고쳐집니다. 여러 파일이나 폴더째 놓아도 됩니다.</p>
+      <p>고친 곳과 직접 볼 곳은 결과 칸에 적히고, 고친 문서를 한글로 열면 안내창으로도 알려 줍니다. 고치기 전 원본은 30일 동안 보관하니 언제든 되돌릴 수 있습니다.</p>
+      <p>한글에서 문서를 쓰다가 <span class="k">Ctrl</span> + <span class="k">Space</span>를 누르면 맞춤법 검사처럼 고칠 곳을 하나씩 보여 줍니다.</p>
+    </div>
+    <div class="card">
+      <h3>저절로 고칩니다</h3>
+      <ul>
+        <li>맞춤법 일부 (‘관찰되었따’ → ‘관찰되었다’)</li>
+        <li>문장 첫머리의 ‘이에’</li>
+        <li>띄어쓰기와 어색한 표현 — 뜻은 그대로 두고, 컴퓨터 안의 AI가 다듬습니다</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>알려만 드립니다 — 직접 보고 고칩니다</h3>
+      <ul>
+        <li>횟수 표기(‘10번 중 7번’ → ‘10회 중 7회’)와 용어(‘2어문’ → ‘2어절’)</li>
+        <li>날짜·승인번호가 이상한 곳(제공일과 승인일이 다름 등)</li>
+        <li>비어 있는 칸(목표·아동 반응·특이사항), 아동 반응에 수치가 없는 곳</li>
+        <li>함께 넣은 기록지와 일정표의 날짜가 다른 곳</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>절대 바꾸지 않습니다</h3>
+      <ul>
+        <li>숫자·날짜·시간·승인번호·이름</li>
+        <li>따옴표 안의 말(아동이 한 말 등)</li>
+        <li>내용 — 없던 내용을 지어 넣지 않습니다</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>개인정보</h3>
+      <ul>
+        <li>문서는 이 컴퓨터 밖으로 나가지 않습니다. 설치할 때도 쓸 때도 인터넷을 쓰지 않고, AI도 컴퓨터 안에서만 돕니다.</li>
+        <li>가입·로그인이 없고, 따로 설치할 것(Ollama 등)도 없습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>준비할 것</h3>
+      <ul>
+        <li>Windows 11 컴퓨터(노트북)</li>
+        <li>C 드라이브 빈 공간 12GB 이상</li>
+        <li>한글(한컴오피스) — 고친 문서를 열어 볼 때 씁니다</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) document.getElementById("phone").hidden = false;
+  document.querySelectorAll("a.dl").forEach(function (a) {
+    a.addEventListener("click", function () { a.classList.add("done"); });
+  });
+</script>
+</body>
+</html>
