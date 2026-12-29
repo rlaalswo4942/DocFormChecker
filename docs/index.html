@@ -25,6 +25,11 @@
   a.dl.done .size::after { content: " · 눌렀습니다"; }
   .dim { color: #5f6368; font-size: .95rem; }
   .k { display: inline-block; border: 1px solid #c4c7cc; border-radius: 6px; padding: 0 7px; background: #fafafa; font-weight: 700; white-space: nowrap; }
+  ol.marks { list-style: none; padding: 0; margin: 0 0 10px; }
+  ol.marks li { position: relative; padding-left: 34px; }
+  ol.marks li::before { content: attr(data-n); position: absolute; left: 0; top: 3px; width: 23px; height: 23px; border-radius: 50%; background: #d62828; color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 23px; }
+  a.guide { display: inline-block; padding: 12px 18px; border: 2px solid #0a58ca; border-radius: 12px; background: #fff; color: #0a58ca; font-size: 1.1rem; font-weight: 700; text-decoration: none; margin: 0 0 8px; }
+  a.guide:hover, a.guide:focus-visible { background: #e7f0ff; outline: 3px solid #9ec5fe; outline-offset: 2px; }
   .more { margin-top: 22px; font-size: 1rem; }
   .more a, .intro a { color: #0a58ca; }
   .intro { font-size: 1.1rem; background: #fff; border-radius: 12px; padding: 14px 16px; margin: 6px 0 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
@@ -42,6 +47,7 @@
   <h1>기록지 점검 받기</h1>
   <p class="intro"><b>기록지 점검</b>은 서류를 넣으면 알아서 고쳐 주는 Windows 프로그램입니다. 기록지의 날짜를 일정표에 맞추고, 수업 메모로 글을 쓰고, 저장까지 합니다. 전에 쓰시던 ‘기록지 보정’ 대신 쓰는 새 프로그램입니다.</p>
   <p class="lead">설치할 <b>컴퓨터(노트북)</b>에서 이 화면을 열고, 아래 1·2·3을 차례로 하세요. 가입이나 로그인은 없습니다.</p>
+  <p><a class="guide" href="user-guide.pdf" target="_blank" rel="noopener">그림 설명서 보기 (PDF)</a></p>
   <p class="warn" id="phone" hidden>지금 휴대폰으로 보고 있습니다. 이 주소는 <b>설치할 컴퓨터</b>에서 여세요. 컴퓨터의 카카오톡에서 받은 주소를 누르면 됩니다.</p>
 
   <ol class="steps">
@@ -61,6 +67,7 @@
       <h2>‘설치하기’를 두 번 누릅니다</h2>
       <p>풀린 폴더에서 <b>기록지 점검 설치 파일</b> 폴더를 열고 <b>설치하기</b>를 두 번 누릅니다. 컴퓨터에 따라 ‘설치하기.bat’로 보입니다.</p>
       <p>널리 알려진 프로그램이 아니라서 경고 창이 뜰 수 있습니다. 이 화면에서 받은 파일이 맞으면 계속하세요. 파란 경고 창이 뜨면 <span class="k">추가 정보</span> → <span class="k">실행</span>, ‘보안 경고’ 창이 뜨면 <span class="k">실행</span>을 누릅니다. <b>다 됐어요</b>가 나오면 끝이고, 프로그램이 저절로 켜집니다.</p>
+      <img class="shot" src="install.png" style="max-width:380px" alt="설치가 끝나 ‘다 됐어요’라고 나온 창">
       <p>다음부터는 바탕화면의 <b>기록지 점검</b>을 두 번 누르면 켜집니다.</p>
     </li>
   </ol>
@@ -78,54 +85,63 @@
     <h2 class="sec">이렇게 씁니다</h2>
     <div class="card">
       <h3>1. 서류를 넣습니다</h3>
+      <p><b>넣기 전에 일정표의 날짜와 시간이 맞는지 보세요.</b> 프로그램은 일정표가 맞다고 보고 기록지를 고칩니다.</p>
       <p>기록지와 일정표를 프로그램 창에 끌어다 놓으세요. 폴더째 놓아도 됩니다. 한글 파일, PDF, 워드(docx), 압축 파일(zip)을 읽습니다.</p>
       <p><b>한글에서 열어 둔 문서는 먼저 닫으세요.</b> 열려 있으면 고치지 못합니다.</p>
     </div>
     <div class="card">
       <h3>2. 기다립니다 — 알아서 고치고 저장합니다</h3>
       <ul>
+        <li>한글 파일은 그 파일에 바로 저장합니다. 고치기 전 파일은 따로 보관합니다.</li>
         <li>PDF와 워드는 옆에 새 한글 파일로 만듭니다. 원래 파일은 그대로 있습니다.</li>
-        <li>기록지의 날짜와 시간을 일정표에 맞춥니다.</li>
+        <li>기록지와 상담일지의 날짜와 시간을 일정표에 맞춥니다. 직접 등록했거나 ‘기록지 보정’에서 옮겨 온 일정이 있으면 그 일정을 먼저 따릅니다.</li>
         <li>짧게 적은 글을 문장으로 바꾸고, 잘못 찍힌 부호를 고칩니다.</li>
       </ul>
     </div>
     <div class="card">
       <h3>3. 무엇이 바뀌었는지 읽어 봅니다</h3>
-      <img class="shot" src="screen.png" width="1183" height="452" alt="‘고친 것’ 화면. 아동, 날짜, 한 일, 고치기 전, 고친 뒤가 한 줄씩 보입니다.">
+      <img class="shot" src="screen.png" alt="‘고친 것’ 화면. 아동, 날짜, 한 일, 고치기 전, 고친 뒤가 한 줄씩 보입니다.">
+      <ol class="marks">
+        <li data-n="1">몇 곳을 고쳤는지, 직접 볼 것이 어디에 있는지 알려 줍니다.</li>
+        <li data-n="2">고친 곳이 한 줄씩 나옵니다.</li>
+        <li data-n="3">줄을 누르면 고치기 전과 고친 뒤의 글이 모두 보입니다.</li>
+        <li data-n="4"><span class="k">모두 고치기 전으로</span>: 마음에 안 들면 누릅니다. 창을 닫거나 비우기를 누르기 전에만 쓸 수 있습니다. 그 뒤에는 ‘되돌리기’에서 파일마다 되돌립니다(30일 동안).</li>
+      </ol>
       <p class="dim">그림 속 이름과 글은 지어낸 것입니다.</p>
-      <p><b>고친 것</b> 화면에 앞뒤가 나란히 보입니다. 꼭 읽어 보세요. 마음에 안 들면 <span class="k">모두 고치기 전으로</span>를 누르세요. 고치기 전 파일은 30일 동안 보관합니다.</p>
     </div>
 
     <h2 class="sec">메모로 글을 쓰려면</h2>
     <div class="card">
-      <p>메모장에 아래처럼 적어 저장한 뒤, 기록지와 같이 넣으세요. 그 날짜의 빈칸에 글을 씁니다.</p>
+      <p>메모장에 아래처럼 적어 저장한 뒤, 기록지와 같이 넣으세요. 그 날짜의 빈칸에 글을 씁니다. 글은 있는데 아동의 반응이 없으면 그 뒤에 덧붙입니다.</p>
 <pre>한바다
 12/02
 목표: 과일 이름 말하기
 반응: 과일 카드 보여줌. ‘사과’라고 말함</pre>
       <ul>
         <li>맨 윗줄에는 아동 이름을 <b>기록지와 똑같이</b> 적으세요. 이름이 다르면 넣지 않습니다.</li>
-        <li>메모에 없는 일은 쓰지 않습니다.</li>
-        <li>‘6 메모로 글쓰기’ 화면에 붙여 넣어도 됩니다.</li>
+        <li>메모에 없는 일은 쓰지 않습니다. 다만 누가 했는지 메모에 없으면 ‘치료사가’나 ‘아동은’을 짐작해서 넣을 수 있으니 꼭 읽어 보세요.</li>
+        <li>기록지를 넣은 뒤 ‘6 메모로 글쓰기’ 화면에 붙여 넣어도 됩니다.</li>
+        <li>‘기록지 보정’을 쓰던 컴퓨터는 그 AI를 이어서 씁니다. 처음 설치한 컴퓨터에는 AI가 없어서 문장 끝만 바꿉니다.</li>
       </ul>
     </div>
 
     <h2 class="sec">꼭 직접 보세요</h2>
     <div class="card">
       <ul>
-        <li><b>일정표가 맞는지:</b> 프로그램은 일정표가 맞다고 보고 기록지를 고칩니다. 일정표가 틀렸으면 ‘1 일정표’에서 고치세요. 고치면 기록지를 다시 맞춥니다.</li>
-        <li><b>아동의 반응이 빠진 수업:</b> 지어내지 않고 ‘4 반응 묻기’에 모아 둡니다. 아동이 실제로 한 말과 행동을 적으면 글에 들어갑니다.</li>
+        <li><b>일정표가 맞는지:</b> 프로그램은 일정표가 맞다고 보고 기록지를 고칩니다. 일정표가 틀렸으면 기록지가 아니라 ‘1 일정표’에서 고치세요. 고치면 기록지를 다시 맞춥니다.</li>
+        <li><b>아동의 반응이 빠진 수업:</b> 지어내지 않고 ‘4 반응 묻기’에 모아 둡니다. 아동이 실제로 한 말과 행동을 적고 <span class="k">이 문장 담기</span> → <span class="k">한글 파일에 저장</span>을 누르세요. 저장을 눌러야 파일에 들어갑니다.</li>
         <li><b>보강한 수업의 날짜:</b> 알아서 바꾸지 않습니다. ‘2 날짜 맞추기’에서 보고 고르세요.</li>
-        <li><b>서류끼리 다른 곳과 헷갈리는 말:</b> ‘3 날짜 살피기’와 ‘5 말 살피기’에서 보세요.</li>
+        <li><b>서류끼리 다른 곳과 헷갈리는 말:</b> ‘3 날짜 살피기’와 ‘5 말 살피기’에서 보고, 한글에서 직접 고치세요.</li>
         <li><b>한글 파일로 바꾼 서류:</b> 서명과 도장은 옮기지 않습니다. 모양을 한 번 보고 다시 서명하세요.</li>
       </ul>
     </div>
     <div class="card">
       <h3>읽지 못하는 것</h3>
       <ul>
-        <li>사진으로 찍거나 스캔한 PDF</li>
+        <li>사진으로 찍거나 스캔한 PDF, 암호가 걸린 파일</li>
         <li>옛 워드 파일(doc) — 워드에서 docx로 저장한 뒤 넣으세요.</li>
       </ul>
+      <p>읽지 못한 서류는 알림 없이 빠질 수 있습니다. 넣은 서류가 화면에 안 보이면 하나씩 넣어 보세요.</p>
     </div>
     <div class="card">
       <h3>개인정보</h3>
